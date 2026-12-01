@@ -38,7 +38,7 @@ export function Navbar(): JSX.Element {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) setIsMenuOpen(false);
+      if (window.innerWidth >= 1024) setIsMenuOpen(false);
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -52,7 +52,7 @@ export function Navbar(): JSX.Element {
   }, [isMenuOpen]);
 
   const linkClasses = (id: string) =>
-    `rounded-md px-1 py-2 text-sm font-medium transition-colors duration-200 ${
+    `rounded-md px-1 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
       activeSection === id
         ? 'text-accent-700 dark:text-accent-300'
         : 'text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-white'
@@ -77,10 +77,10 @@ export function Navbar(): JSX.Element {
           >
             {initials}
           </span>
-          <span className="hidden sm:inline">{displayName}</span>
+          <span className="hidden lg:inline">{displayName}</span>
         </a>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-7 lg:flex">
           {profile.nav.map((item) => (
             <a
               key={item.id}
@@ -99,7 +99,7 @@ export function Navbar(): JSX.Element {
           <button
             type="button"
             onClick={() => setIsMenuOpen((open) => !open)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ink-200 bg-surface text-ink-700 transition-colors duration-200 hover:border-accent-300 hover:text-accent-700 md:hidden dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:border-accent-600 dark:hover:text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ink-200 bg-surface text-ink-700 transition-colors duration-200 hover:border-accent-300 hover:text-accent-700 lg:hidden dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:border-accent-600 dark:hover:text-white"
             aria-label={isMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
@@ -112,7 +112,7 @@ export function Navbar(): JSX.Element {
       {isMenuOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-ink-200 bg-page px-5 pb-6 pt-3 md:hidden dark:border-ink-800 dark:bg-ink-950"
+          className="border-t border-ink-200 bg-page px-5 pb-6 pt-3 lg:hidden dark:border-ink-800 dark:bg-ink-950"
         >
           <ul className="flex flex-col gap-1">
             {profile.nav.map((item) => (

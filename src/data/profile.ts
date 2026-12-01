@@ -83,6 +83,21 @@ export interface BeyondCodeItem {
   icon: string;
 }
 
+export interface Contribution {
+  /** Stable id, also used as the translation key suffix. */
+  id: string;
+  /** Upstream project name, e.g. `owner/repository`. */
+  repo: string;
+  /** URL of the upstream repository. */
+  repoUrl: string;
+  /** Translation key for the description of the contribution. */
+  descriptionKey: string;
+  /** Translation key for the small meta line (tools, contribution type). */
+  metaKey: string;
+  /** Icon name resolved through `src/lib/icons.ts`. */
+  icon: string;
+}
+
 export interface Profile {
   /** Full name shown in the navbar and hero. */
   name: string;
@@ -96,6 +111,7 @@ export interface Profile {
   contact: ContactLink[];
   skillCategories: SkillCategory[];
   projects: Project[];
+  contributions: Contribution[];
   beyondCode: BeyondCodeItem[];
 }
 
@@ -110,6 +126,7 @@ export const profile: Profile = {
     { id: 'about', labelKey: 'nav.about' },
     { id: 'skills', labelKey: 'nav.skills' },
     { id: 'projects', labelKey: 'nav.projects' },
+    { id: 'contributions', labelKey: 'nav.contributions' },
     { id: 'beyond', labelKey: 'nav.beyond' },
     { id: 'contact', labelKey: 'nav.contact' },
   ],
@@ -224,6 +241,25 @@ export const profile: Profile = {
       featured: false,
       badgeKey: null,
       icon: 'bot',
+    },
+  ],
+
+  contributions: [
+    {
+      id: 'photocraft',
+      repo: 'kobaltgit/photocraft-companion',
+      repoUrl: 'https://github.com/kobaltgit/photocraft-companion',
+      descriptionKey: 'contributions.items.photocraft.description',
+      metaKey: 'contributions.items.photocraft.meta',
+      icon: 'github',
+    },
+    {
+      id: 'paperTabs',
+      repo: 'web-ridge/react-native-paper-tabs',
+      repoUrl: 'https://github.com/web-ridge/react-native-paper-tabs',
+      descriptionKey: 'contributions.items.paperTabs.description',
+      metaKey: 'contributions.items.paperTabs.meta',
+      icon: 'github',
     },
   ],
 

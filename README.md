@@ -74,6 +74,7 @@ Requirements: **Node.js 20.19+ / 22.12+** (Vite 8), npm 10+.
         ├── About.tsx
         ├── BeyondCode.tsx
         ├── Contact.tsx
+        ├── Contributions.tsx
         ├── Footer.tsx
         ├── Hero.tsx
         ├── Projects.tsx
@@ -97,6 +98,8 @@ This is the single source of truth. Edit it without touching a single JSX file:
 * **Skills** — the `profile.skillCategories` array. Each entry: a category, its
   icon name and a list of pills.
 * **Projects** — the `profile.projects` array.
+* **Open-source contributions** — the `profile.contributions` array (upstream
+  repository, link, description).
 * **Beyond code** — the `profile.beyondCode` array.
 
 **Adding a project = adding one object to the array:**
@@ -113,6 +116,21 @@ This is the single source of truth. Edit it without touching a single JSX file:
   badgeKey: null,       // e.g. 'projects.badges.flagship'
   icon: 'server',       // any key from src/lib/icons.ts
   image: '/my-shot.png', // optional screenshot (file must live in public/)
+}
+```
+
+**Adding a contribution** — append one object to `profile.contributions` and
+add the matching description/meta text to `contributions.items` in both locale
+files:
+
+```ts
+{
+  id: 'myRepo',
+  repo: 'owner/my-repo',
+  repoUrl: 'https://github.com/owner/my-repo',
+  descriptionKey: 'contributions.items.myRepo.description',
+  metaKey: 'contributions.items.myRepo.meta',
+  icon: 'github',
 }
 ```
 
@@ -286,5 +304,6 @@ by default. To set custom headers, add a `public/_headers` file:
 * Visible focus rings on every interactive element.
 * `prefers-reduced-motion` is respected: fade-ins are disabled and the page
   stops smooth-scrolling.
-* Responsive from 375 px up; no horizontal overflow at 375 / 768 / 1280 px.
+* Responsive from 375 px up; no horizontal overflow at 375 / 768 / 1024 / 1280 px.
+  The desktop navigation appears from 1024 px, below that a full-screen menu is used.
 * One accent colour, one font (Inter), no gradients or glassmorphism.

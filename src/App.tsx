@@ -4,6 +4,7 @@ import { Navbar } from '@/components/Navbar';
 import { About } from '@/sections/About';
 import { BeyondCode } from '@/sections/BeyondCode';
 import { Contact } from '@/sections/Contact';
+import { Contributions } from '@/sections/Contributions';
 import { Footer } from '@/sections/Footer';
 import { Hero } from '@/sections/Hero';
 import { Projects } from '@/sections/Projects';
@@ -28,6 +29,7 @@ export default function App(): JSX.Element {
         <About />
         <Skills />
         <Projects />
+        <Contributions />
         <BeyondCode />
         <Contact />
       </main>

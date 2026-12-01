@@ -7,6 +7,7 @@
     "about": "About",
     "skills": "Skills",
     "projects": "Projects",
+    "contributions": "Contributions",
     "beyond": "Beyond Code",
     "contact": "Contact",
     "openMenu": "Open navigation menu",
@@ -73,6 +74,23 @@
       },
       "scheduleBot": {
         "description": "An async Telegram bot that notifies university students as soon as their class schedule changes."
+      }
+    }
+  },
+  "contributions": {
+    "eyebrow": "Open source",
+    "title": "Contributions to open source",
+    "subtitle": "Upstream projects I contributed to — bug fixes, features and ML integrations.",
+    "badge": "Contribution",
+    "viewRepo": "View repository",
+    "items": {
+      "photocraft": {
+        "description": "Contributed to the PhotoCraft companion addon, which runs machine-learning models inside the editor — including the RMBG background-removal model: model loading, image preprocessing and result handling.",
+        "meta": "Lua · ML models · RMBG"
+      },
+      "paperTabs": {
+        "description": "Fixed an infinite-scrolling bug in the bottom tab bar component: repeated scroll events kept re-triggering the tab update loop and the list never settled.",
+        "meta": "React Native · TypeScript · Bug fix"
       }
     }
   },
