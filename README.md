@@ -42,7 +42,8 @@ Requirements: **Node.js 20.19+ / 22.12+** (Vite 8), npm 10+.
 ├── wrangler.toml           # Cloudflare Workers static-assets config
 ├── public/
 │   ├── favicon.svg
-│   └── voxon.png            # screenshot shown on the flagship project card
+│   ├── voxon.png            # screenshot shown on the flagship project card
+│   └── construction-project.png  # screenshot for the Construction Planner card
 └── src/
     ├── App.tsx              # page composition
     ├── main.tsx             # React entry point
@@ -56,7 +57,9 @@ Requirements: **Node.js 20.19+ / 22.12+** (Vite 8), npm 10+.
     │   ├── ProjectCard.tsx
     │   ├── Section.tsx
     │   ├── SkillPill.tsx
-    │   └── ThemeToggle.tsx
+    │   ├── ThemeToggle.tsx
+    │   └── icons/
+    │       └── TelegramIcon.tsx  # brand glyph (lucide has no brand icons)
     ├── data/
     │   └── profile.ts        # ← ALL content lives here
     ├── hooks/

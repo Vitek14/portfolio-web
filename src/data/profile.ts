@@ -25,7 +25,7 @@ export interface NavItem {
 }
 
 export interface ContactLink {
-  id: 'email' | 'github' | 'linkedin' | 'portfolio';
+  id: 'email' | 'github' | 'linkedin' | 'telegram' | 'portfolio';
   /** Translation key for the visible label. */
   labelKey: string;
   /** Translation key for the short description under the label. */
@@ -156,6 +156,14 @@ export const profile: Profile = {
       href: 'https://www.linkedin.com/in/vitovt-yudin-b12051382/',
       external: true,
     },
+    {
+      id: 'telegram',
+      labelKey: 'contact.links.telegram.label',
+      hintKey: 'contact.links.telegram.hint',
+      icon: 'telegram',
+      href: 'https://t.me/yuvi_lofi',
+      external: true,
+    },
   ],
 
   skillCategories: [
@@ -163,13 +171,23 @@ export const profile: Profile = {
       id: 'backend',
       labelKey: 'skills.categories.backend',
       icon: 'server',
-      skills: ['Python', 'Django', 'Django REST Framework', 'FastAPI', 'Flask', 'aiogram', 'asyncio'],
+      skills: [
+        'Python',
+        'Django',
+        'Django REST Framework',
+        'FastAPI',
+        'Flask',
+        'aiogram',
+        'asyncio',
+        'Ruby',
+        'Ruby on Rails',
+      ],
     },
     {
       id: 'frontend',
       labelKey: 'skills.categories.frontend',
       icon: 'layout',
-      skills: ['React', 'Vite', 'TypeScript', 'SCSS', 'Tailwind CSS', 'Bootstrap', 'Tauri'],
+      skills: ['React', 'Vite', 'TypeScript', 'SCSS', 'Tailwind CSS', 'Bootstrap', 'Tauri', 'Konva'],
     },
     {
       id: 'java',
@@ -197,6 +215,18 @@ export const profile: Profile = {
       badgeKey: 'projects.badges.flagship',
       icon: 'messageSquare',
       image: '/voxon.png',
+    },
+    {
+      id: 'constructionPlanner',
+      title: 'Construction Planner',
+      descriptionKey: 'projects.items.constructionPlanner.description',
+      stack: ['Ruby on Rails', 'React', 'Vite', 'Konva'],
+      repoUrl: null,
+      codeOnRequest: true,
+      featured: true,
+      badgeKey: null,
+      icon: 'home',
+      image: '/construction-project.png',
     },
     {
       id: 'twitterClone',

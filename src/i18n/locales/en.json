@@ -66,6 +66,9 @@
       "twitterClone": {
         "description": "A social feed with posts, follows, likes and comments — a complete loop of reading, writing and interacting."
       },
+      "constructionPlanner": {
+        "description": "A construction object planner for laying out a house: walls are drawn as rectangles on a canvas, with scrolling, a snap-to-grid, resizing and colouring. Built as a Ruby on Rails API with a React (Vite) frontend rendering the plan through Konva."
+      },
       "animeWatchParty": {
         "description": "Real-time synchronized video playback with in-room chat, so a group of friends watches the same frame at the same time."
       },
@@ -89,7 +92,7 @@
         "meta": "Lua · ML models · RMBG"
       },
       "paperTabs": {
-        "description": "Fixed an infinite-scrolling bug in the bottom tab bar component: repeated scroll events kept re-triggering the tab update loop and the list never settled.",
+        "description": "Fixed an infinite-scrolling bug.",
         "meta": "React Native · TypeScript · Bug fix"
       }
     }
@@ -132,6 +135,10 @@
       "linkedin": {
         "label": "LinkedIn",
         "hint": "linkedin.com/in/vitovt-yudin-b12051382"
+      },
+      "telegram": {
+        "label": "Telegram",
+        "hint": "@yuvi_lofi"
       }
     }
   },
