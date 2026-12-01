@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "languageName": "English",
+    "switchLabel": "Change language"
+  },
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "beyond": "Beyond Code",
+    "contact": "Contact",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "skipToContent": "Skip to main content"
+  },
+  "profile": {
+    "name": "Vitovt Yudin",
+    "role": "Fullstack Developer"
+  },
+  "hero": {
+    "tagline": "I build end-to-end web applications and desktop clients — from database schema to polished UI.",
+    "ctaProjects": "View Projects",
+    "ctaContact": "Get in touch"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Engineer with a product mindset",
+    "paragraph1": "I am a fullstack developer focused on building complete products — from database schema and REST APIs to SPA frontends and native desktop clients.",
+    "paragraph2": "I value clean architecture, predictable deployments, testing, and understanding the product, not just the code.",
+    "facts": {
+      "focus": "Focus",
+      "focusValue": "Backend, APIs, real-time systems",
+      "style": "Working style",
+      "styleValue": "Clean architecture, tests, predictability",
+      "stack": "Main stack",
+      "stackValue": "Python · Django · React · TypeScript"
+    }
+  },
+  "skills": {
+    "eyebrow": "Skills",
+    "title": "Tools I reach for",
+    "subtitle": "A pragmatic toolkit across the stack, from API design to pixel-level UI work.",
+    "categories": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "java": "Java / Kotlin",
+      "infrastructure": "Infrastructure"
+    }
+  },
+  "projects": {
+    "eyebrow": "Projects",
+    "title": "Selected work",
+    "subtitle": "Products and services I designed and shipped end to end.",
+    "stackLabel": "Stack",
+    "viewRepo": "View code",
+    "details": "Details",
+    "codeOnRequest": "Code available on request",
+    "badges": {
+      "flagship": "Flagship project"
+    },
+    "items": {
+      "voxon": {
+        "description": "A Discord-like platform: full REST API, email-confirmed authentication, a friends system, direct and group messages, voice and video calls over WebRTC with Django Channels, file uploads to S3-compatible storage (SeaweedFS), and a working desktop client built with Tauri."
+      },
+      "twitterClone": {
+        "description": "A social feed with posts, follows, likes and comments — a complete loop of reading, writing and interacting."
+      },
+      "animeWatchParty": {
+        "description": "Real-time synchronized video playback with in-room chat, so a group of friends watches the same frame at the same time."
+      },
+      "urlShortener": {
+        "description": "A REST service for creating short links, resolving redirects and collecting basic click statistics."
+      },
+      "scheduleBot": {
+        "description": "An async Telegram bot that notifies university students as soon as their class schedule changes."
+      }
+    }
+  },
+  "beyond": {
+    "eyebrow": "Beyond code",
+    "title": "Curiosity outside of engineering",
+    "subtitle": "Side interests that keep me curious — not part of my toolkit, but part of who I am.",
+    "items": {
+      "gmod": {
+        "title": "Garry's Mod addon",
+        "description": "A Steam Workshop mod that swaps player models automatically, written in Lua against the game API.",
+        "meta": "Lua · Game API · Steam Workshop"
+      },
+      "digitalArt": {
+        "title": "Digital art",
+        "description": "2D anime-style illustrations — a practice in composition, color and visual taste.",
+        "meta": "2D illustration · Composition · Color"
+      },
+      "music": {
+        "title": "Music production",
+        "description": "Arranging and producing tracks in FL Studio, Cubase and Ableton Live — an ear for detail and structure.",
+        "meta": "FL Studio · Cubase · Ableton Live"
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let’s talk",
+    "subtitle": "Open to collaborations, freelance work and interesting backend problems.",
+    "links": {
+      "email": {
+        "label": "Email",
+        "hint": "yudin.vitovt@gmail.com"
+      },
+      "github": {
+        "label": "GitHub",
+        "hint": "github.com/Vitek14"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "hint": "linkedin.com/in/vitovt-yudin-b12051382"
+      }
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "backToTop": "Back to top"
+  },
+  "a11y": {
+    "toggleTheme": "Switch colour theme",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme"
+  }
+}
