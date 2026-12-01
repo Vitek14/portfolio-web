@@ -21,6 +21,9 @@ Other scripts:
 | `npm run build`     | Type-check (`tsc -b`) and build the static `dist/`   |
 | `npm run preview`   | Serve the built `dist/` locally (production-like)    |
 | `npm run lint`      | ESLint, zero warnings allowed                        |
+| `npm run deploy`    | Build + deploy to Cloudflare Workers (wrangler)      |
+| `npm run deploy:dry`| Build + validate the bundle without uploading        |
+| `npm run preview:cf`| Build + serve through `wrangler dev` locally         |
 
 Requirements: **Node.js 20.19+ / 22.12+** (Vite 8), npm 10+.
 
@@ -36,8 +39,8 @@ Requirements: **Node.js 20.19+ / 22.12+** (Vite 8), npm 10+.
 ├── tailwind.config.js       # design tokens: colours, radii, fonts
 ├── tsconfig.json / tsconfig.app.json / tsconfig.node.json
 ├── vite.config.ts
+├── wrangler.toml           # Cloudflare Workers static-assets config
 ├── public/
-│   ├── _redirects           # Cloudflare Pages SPA fallback
 │   ├── favicon.svg
 │   └── voxon.png            # screenshot shown on the flagship project card
 └── src/
@@ -173,7 +176,7 @@ npm run build
 ```
 
 Output: **`dist/`** — a fully static site (`index.html`, hashed assets, favicon,
-`_redirects`). Preview it locally with:
+project screenshot). Preview it locally with:
 
 ```bash
 npm run preview
@@ -181,59 +184,91 @@ npm run preview
 
 ---
 
-## 6. Deploy to Cloudflare Pages
+## 6. Deploy to Cloudflare
 
-### Option A — connect a Git repository (recommended)
+### Option A — Cloudflare Workers (static assets) — recommended
+
+The project ships a `wrangler.toml` that points Workers at the Vite build and
+enables the SPA fallback.
+
+```bash
+npm install
+npx wrangler login          # one-time authentication
+npm run deploy              # = npm run build && wrangler deploy
+```
+
+The site is live at `https://portfolio-web.<your-subdomain>.workers.dev`.
+
+`wrangler.toml`:
+
+```toml
+name = "portfolio-web"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+```
+
+Useful variants:
+
+```bash
+npm run deploy:dry          # build + validate the bundle without uploading
+npm run preview:cf          # build + run it locally through wrangler dev
+```
+
+> **Do not add `public/_redirects` with `/* /index.html  200` for a Workers
+> project.** Workers parses that file and rejects the deploy with
+> *"Invalid _redirects configuration — Infinite loop detected in this rule"*
+> (error code `100324`), because the rule also matches `/index.html` itself.
+> Use `not_found_handling = "single-page-application"` in `wrangler.toml`
+> instead — it is the supported way of doing the SPA fallback on Workers.
+
+### Option B — Cloudflare Pages (Git-connected)
 
 1. Push the project to GitHub/GitLab/Bitbucket.
 2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** →
    **Connect to Git**.
 3. Select the repository and the branch (e.g. `main`).
-4. Fill in the build settings:
+4. Build settings:
 
    | Setting            | Value        |
    | ------------------ | ------------ |
    | Framework preset   | **Vite**     |
    | Build command      | `npm run build` |
    | Build output directory | `dist`  |
-   | Root directory     | *(repository root, or `/` if the project lives in a subfolder)* |
-   | Node.js version    | `20` or `22` (Build settings → Environment variables → `NODE_VERSION`) |
+   | Root directory     | *(repository root)* |
+   | Node.js version    | `22` (env var `NODE_VERSION`) |
 
-5. Click **Save and Deploy**. The site is live on
-   `https://<project-name>.pages.dev` in ~1 minute.
+5. **Save and Deploy** → live on `https://<project>.pages.dev`.
 
-### Option B — direct upload (no Git)
+Vite 8 requires Node `^20.19.0 || >=22.12.0`; if the build image defaults to
+an older Node, set the environment variable `NODE_VERSION` to `22`.
 
-1. Run `npm run build` locally.
-2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** →
-   **Direct Upload**.
-3. Drag the **contents of `dist/`** (not the folder itself) into the drop zone.
+### Option C — Cloudflare Pages (direct upload)
+
+```bash
+npm run build
+```
+
+Dashboard → **Workers & Pages** → **Create** → **Pages** → **Direct Upload**,
+then drag the **contents of `dist/`** (not the folder itself).
 
 ### SPA routing fallback
 
-This site is a single page with anchor navigation, so deep links such as
-`/#projects` are handled by the browser. However, if you later add real routes
-(e.g. React Router with `/about`), Cloudflare Pages needs a rewrite rule so
-unknown paths return `index.html` instead of a 404.
+This site is a single page with anchor navigation, so `/#projects` and friends
+are handled by the browser.
 
-**Already included:** `public/_redirects` contains
-
-```
-/*  /index.html  200
-```
-
-Vite copies every file from `public/` into `dist/` as-is, so the built site
-already ships `dist/_redirects` and Cloudflare Pages honours it automatically.
-
-**Alternatively**, use Cloudflare's dashboard toggle:
-**Settings → Pages → Functions & routing → "Single-page application"**
-(this adds the same `/* /index.html 200` rewrite). If you enable both, the
-dashboard toggle wins — they do the same thing.
+* **Workers** — already configured via `not_found_handling =
+  "single-page-application"` in `wrangler.toml` (see the warning above).
+* **Pages** — enable **Settings → Pages → Functions & routing → "Single-page
+  application"** in the dashboard. Do **not** also ship a `public/_redirects`
+  file: it conflicts with the Workers setup and is rejected on Workers deploys.
 
 ### Headers & caching (optional)
 
-Cloudflare Pages serves `/assets/*` (hashed filenames) with a long-lived cache
-policy by default. To set custom headers, add a `public/_headers` file:
+Cloudflare serves `/assets/*` (hashed filenames) with a long-lived cache policy
+by default. To set custom headers, add a `public/_headers` file:
 
 ```
 /assets/*

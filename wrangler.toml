@@ -1,0 +1,11 @@
+name = "portfolio-web"
+compatibility_date = "2025-01-01"
+
+# Static site (100% static build output from Vite).
+# `not_found_handling = "single-page-application"` makes Workers serve
+# /index.html for any unmatched path, which is the SPA fallback.
+# Do NOT add a public/_redirects file with `/* /index.html 200` for Workers —
+# it is parsed as a self-matching loop and the deploy is rejected.
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
